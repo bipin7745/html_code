@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Page</title>
+    <link rel="stylesheet" href="../day_1/style.css">
+</head>
+
+<body>  
+    <form class="register_container" action="registration.html">
+        <label for="username">Username:</label>
+        <input type="text" class="input_field" id="username" name="username" placeholder="Your username.." required>
+        <br>
+         
+        <label for="email">Email:</label>
+        <input type="text" class="input_field" id="email" name="email" placeholder="Your email.." pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" 
+       title="Please enter a valid email address (e.g., user@example.com)"  required>
+        <br>
+
+       <label for="password">Password:</label>
+       <input type="password" class="input_field" id="password" name="password" placeholder="Your password.." required>
+       <br>
+
+       <label for="confirm_password">Confirm Password:</label>
+       <input type="password" class="input_field" id="confirm_password" name="confirm_password" placeholder="Confirm your password.." required>
+       <br>
+
+        <input type="checkbox" id="remember_me" name="remember_me">
+        <label for="remember_me">Remember Me</label>
+        <br>
+            <input type="submit" value="Login" class="submit_button" onclick="validateForm(event)">
+             <input type="Reset" value="Reset" class="submit_button" >
+        <br>
+         <p class="from_title">Already have an account? <a href="login.html">Login here</a>.</p>
+        </form>
+   <div id="output" class="output_container">
+
+   </div>
+    <script>
+        function validateForm(e) {
+            e.preventDefault(); // Prevent form submission
+            const username = document.getElementById('username').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm_password').value;
+             if (username === '' || email === '' || password === '' || confirmPassword === '') {
+                alert('Please fill in all fields.');
+                return false; // Prevent form submission
+            }
+
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return false; // Prevent form submission
+            }
+            if(email.indexOf('@') === -1 || email.indexOf('.') === -1) {
+                alert('Please enter a valid email address.');
+                return false; // Prevent form submission
+            }
+           
+            document.getElementById('output').innerHTML = `<p class="output_title_r">Username: ${username} <br>Email: ${email} <br> Password: ${password} <br>Confirm Password: ${confirmPassword}</p>`;
+        }
+    </script>
+</body>
+</html>
